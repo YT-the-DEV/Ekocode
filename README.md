@@ -6,6 +6,8 @@ EkoCloud runs right inside your terminal with a pixel-art axolotl mascot, 12 bui
 tools, a safety shield, and a self-upgrade engine. Zero dependencies — just Python 3.8+
 and the standard library.
 
+![EkoCloud in action](docs/screenshot.png)
+
 ## Features
 
 - 🎨 **Pixel-art axolotl mascot** with true-color terminal rendering
