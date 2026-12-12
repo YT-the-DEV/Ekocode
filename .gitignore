@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Local config & secrets (never commit API keys)
+.ekocode_config.json
+.ekocode_last_session.json
+.ekocode_backups/
+*.transcript.md
+
+# Demo / media assets
+workspace/
+*.mp4
+*.mov
+*.wav
+
+# OS junk
+.DS_Store
+Thumbs.db
