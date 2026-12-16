@@ -17,6 +17,12 @@ workspace/
 *.mov
 *.wav
 
+# Local dev scratch (not shipped)
+_test_*.py
+*.bak-*
+*.bak
+.github/
+
 # OS junk
 .DS_Store
 Thumbs.db

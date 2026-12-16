@@ -1,0 +1,17 @@
+{
+  "mcpServers": {
+    "playwright": {
+      "command": "python",
+      "args": ["-m", "playwright_mcp"],
+      "_comment": "Browser automation. First time setup in E:\\Ekocode: pip install playwright-mcp && playwright install chromium"
+    },
+    "notion": {
+      "command": "python",
+      "args": ["-m", "notion_mcp"],
+      "env": {
+        "NOTION_API_TOKEN": ""
+      },
+      "_comment": "Notion connector. Fill NOTION_API_TOKEN with a Notion integration token (never commit it). First time setup: pip install notion-mcp"
+    }
+  }
+}
