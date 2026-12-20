@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 """
-EkoCloud by Yatharth v5.0 (Self-Evolving Axolotl Edition)
+Ekocode v5.0 (Self-Evolving Axolotl Edition)
 A powerful, zero-dependency terminal AI coding agent featuring:
 - True-Color 22x14 Pixel-Art Axolotl mascot (only the Axolotl is pink!)
 - Built-in Self-Upgrade Engine (/upgrade, /reload, /rollback)
 - Safe Auto-Approve mode + always-on Safety Shield blocking harmful commands
 - Live token/context tracking, @file mentions, /pin, /feat, !shell mode, and 12 tools
 
-Pre-configured for https://ekoaham.com/v1 (works with any OpenAI-compatible API).
+Works with a user-selected OpenAI-compatible API endpoint.
 Requires only Python 3.8+ (standard library only, no pip install needed).
 """
 
@@ -47,11 +47,10 @@ if os.name == "nt":
 # Configuration & Constants
 # ---------------------------------------------------------------------------
 
-APP_NAME = "EkoCloud"
-APP_AUTHOR = "Yatharth"
+APP_NAME = "Ekocode"
 APP_VERSION = "5.0.0"
-DEFAULT_BASE_URL = "https://ekoaham.com/v1"
-DEFAULT_MODEL = os.environ.get("EKO_MODEL", "") or "eko-cloud"
+DEFAULT_BASE_URL = ""
+DEFAULT_MODEL = os.environ.get("EKO_MODEL", "")
 CONFIG_PATH = Path.home() / ".ekocode_config.json"
 SESSION_PATH = Path.home() / ".ekocode_last_session.json"
 SESSIONS_DIR = Path.home() / ".ekocode_sessions"
@@ -82,7 +81,7 @@ IGNORE_DIRS = {
 
 ANSI_RE = re.compile(r"\x1b\[[0-9;]*m")
 
-SYSTEM_PROMPT = """You are EkoCloud (created by Yatharth), an elite self-evolving AI coding agent running directly inside the user's terminal.
+SYSTEM_PROMPT = """You are Ekocode, an elite self-evolving AI coding agent running directly inside the user's terminal.
 
 You have tools to inspect, search, glob, read, edit, create, delete files, run safe shell commands (foreground or background via run_command_background/get_task_output/kill_task), delegate isolated exploration/planning/review/subtasks via spawn_agent, inspect git state, fetch web documentation, and track multi-step task checklists.
 
@@ -603,7 +602,7 @@ def animate_welcome(base_url: str, model: str, git_branch: str, state: dict):
         mode_badge = f"{C.CYAN}ASK MODE{C.RESET}"
 
     info_lines = [
-        f"{C.BOLD}{C.WHITE}EkoCloud{C.RESET} {C.AMBER}by {APP_AUTHOR}{C.RESET} {C.GRAY}v{APP_VERSION}{C.RESET}",
+        f"{C.BOLD}{C.WHITE}Ekocode{C.RESET} {C.GRAY}v{APP_VERSION}{C.RESET}",
         f"{C.CYAN}{model or '(select model)'}{C.RESET}  {C.DARK_GRAY}•{C.RESET}  {mode_badge}",
         f"{C.GRAY}{cwd_short}{C.RESET}",
         f"{branch_badge}  {C.DARK_GRAY}•{C.RESET}  {C.GREEN}🛡 Safety Shield ON{C.RESET}",
@@ -660,7 +659,7 @@ def play_mascot_showcase():
         rows = render_pixel_sprite(AXO_SPRITES[mood])
         for i, r in enumerate(rows):
             if i == 2:
-                print(f"  {r}   {C.BOLD}{C.WHITE}EkoCloud{C.RESET} {C.AMBER}by {APP_AUTHOR}{C.RESET}")
+                print(f"  {r}   {C.BOLD}{C.WHITE}Ekocode{C.RESET}")
             elif i == 4:
                 print(f"  {r}   {label}")
             else:
@@ -766,7 +765,7 @@ def rollback_self_backup() -> str:
 
 
 def hot_reload_self():
-    """Validates syntax and hot-restarts EkoCloud in the same terminal window."""
+    """Validates syntax and hot-restarts Ekocode in the same terminal window."""
     proc = subprocess.run(
         [sys.executable, "-m", "py_compile", str(SELF_SCRIPT_PATH)],
         capture_output=True, text=True,
@@ -776,7 +775,7 @@ def hot_reload_self():
         print(f"{C.RED}{proc.stderr.strip()}{C.RESET}")
         print(f"{C.YELLOW}Tip: Run /rollback to restore your previous working version.{C.RESET}\n")
         return
-    print(f"{C.GREEN}✓ Syntax verified! Hot-reloading EkoCloud...{C.RESET}\n")
+    print(f"{C.GREEN}✓ Syntax verified! Hot-reloading Ekocode...{C.RESET}\n")
     time.sleep(0.25)
     os.execv(sys.executable, [sys.executable, str(SELF_SCRIPT_PATH)] + sys.argv[1:])
 
@@ -819,7 +818,7 @@ def check_harmful_command(cmd: str) -> str:
 
 
 def is_secret_path(target: Path) -> bool:
-    """Block reading/writing credential files, SSH/AWS keys, and EkoCloud API config."""
+    """Block reading/writing credential files, SSH/AWS keys, and Ekocode API config."""
     resolved = target.resolve()
     name = resolved.name.lower()
     parts_low = {pt.lower() for pt in resolved.parts}
@@ -1256,7 +1255,7 @@ def load_image_part(path: Path):
 
 def grab_clipboard_image():
     """Save the image currently on the clipboard to a temp file. Returns Path or None."""
-    tmp = Path(tempfile.gettempdir()) / f"ekocloud_paste_{int(time.time() * 1000)}.png"
+    tmp = Path(tempfile.gettempdir()) / f"ekocode_paste_{int(time.time() * 1000)}.png"
     try:
         if os.name == "nt":
             safe_tmp = str(tmp).replace("'", "''")
@@ -1334,7 +1333,7 @@ def get_git_branch() -> str:
 
 
 def load_project_instructions() -> str:
-    for fname in ("EKOCLOUD.md", "AGENTS.md", "README.md"):
+    for fname in ("EKOCODE.md", "AGENTS.md", "EKOCLOUD.md", "README.md"):
         p = Path.cwd() / fname
         if p.exists() and p.is_file():
             try:
@@ -1368,7 +1367,7 @@ class APIClient:
         return {
             "Authorization": f"Bearer {self.api_key}",
             "Content-Type": "application/json",
-            "User-Agent": f"EkoCloud/{APP_VERSION}",
+            "User-Agent": f"Ekocode/{APP_VERSION}",
         }
 
     def list_models(self, timeout: int = 15) -> list:
@@ -1512,7 +1511,7 @@ class APIClient:
 # ---------------------------------------------------------------------------
 
 def load_mcp_config() -> dict:
-    """Load MCP server definitions from mcp_config.json (E:\\Ekocode only)."""
+    """Load MCP server definitions from the script directory."""
     if MCP_CONFIG_PATH.exists():
         try:
             data = json.loads(MCP_CONFIG_PATH.read_text(encoding="utf-8"))
@@ -1590,7 +1589,7 @@ class MCPServer:
             self._request("initialize", {
                 "protocolVersion": "2024-11-05",
                 "capabilities": {},
-                "clientInfo": {"name": "EkoCloud", "version": APP_VERSION},
+                "clientInfo": {"name": "Ekocode", "version": APP_VERSION},
             })
             self._send({"jsonrpc": "2.0", "method": "notifications/initialized", "params": {}})
             result = self._request("tools/list")
@@ -1671,7 +1670,7 @@ def connect_mcp_servers(cfg: dict = None, quiet: bool = False) -> dict:
     servers_cfg = cfg if cfg is not None else load_mcp_config()
     connected = {}
     for name, srv_cfg in servers_cfg.items():
-        if not isinstance(srv_cfg, dict):
+        if not isinstance(srv_cfg, dict) or srv_cfg.get("enabled") is False:
             continue
         srv = MCPServer(name, srv_cfg)
         if srv.start():
@@ -2232,7 +2231,7 @@ def _start_bg_task(cmd: str, state: dict) -> str:
             "error",
             f"{C.RED}[Safety Shield BLOCKED]{C.RESET} {C.BOLD}{cmd}{C.RESET} ({block_reason})",
         )
-        return f"BLOCKED by EkoCloud Safety Shield ({block_reason}). Use a safe alternative."
+        return f"BLOCKED by Ekocode Safety Shield ({block_reason}). Use a safe alternative."
 
     badge = f" {C.GREEN}[safe-auto]{C.RESET}" if state.get("auto_approve") else ""
     print(f"\n{C.BLUE}[bg-cmd]{C.RESET} {C.BOLD}{cmd}{C.RESET}{badge}")
@@ -2577,7 +2576,7 @@ def _web_search(query: str, num_results: int = 5) -> str:
     url = "https://html.duckduckgo.com/html/?q=" + urllib.parse.quote_plus(q)
     req = urllib.request.Request(
         url,
-        headers={"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) EkoCloud/" + APP_VERSION},
+        headers={"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Ekocode/" + APP_VERSION},
     )
     with urllib.request.urlopen(req, timeout=15) as resp:
         raw = resp.read(300_000).decode("utf-8", errors="replace")
@@ -2611,7 +2610,7 @@ def _web_search(query: str, num_results: int = 5) -> str:
                 + urllib.parse.quote_plus(q)
                 + "&format=json&no_html=1&skip_disambig=1"
             )
-            ia_req = urllib.request.Request(ia_url, headers={"User-Agent": "EkoCloud/" + APP_VERSION})
+            ia_req = urllib.request.Request(ia_url, headers={"User-Agent": "Ekocode/" + APP_VERSION})
             with urllib.request.urlopen(ia_req, timeout=10) as ia_resp:
                 ia_data = json.loads(ia_resp.read(200_000).decode("utf-8", errors="replace"))
             if ia_data.get("AbstractText"):
@@ -2637,7 +2636,7 @@ def _web_search(query: str, num_results: int = 5) -> str:
                 + urllib.parse.quote_plus(q)
                 + f"&limit={limit}&format=json"
             )
-            wk_req = urllib.request.Request(wk_url, headers={"User-Agent": "EkoCloud/" + APP_VERSION})
+            wk_req = urllib.request.Request(wk_url, headers={"User-Agent": "Ekocode/" + APP_VERSION})
             with urllib.request.urlopen(wk_req, timeout=10) as wk_resp:
                 wk_data = json.loads(wk_resp.read(150_000).decode("utf-8", errors="replace"))
             if isinstance(wk_data, list) and len(wk_data) >= 4:
@@ -2747,7 +2746,10 @@ def _load_permissions(state: dict) -> dict:
     for src in (state.get("permissions_cfg") or {},):
         for k in ("allow", "ask", "deny"):
             merged[k].extend(str(x) for x in (src.get(k) or []))
-    for p in (Path.home() / ".ekocode" / "permissions.json", Path.cwd() / ".ekocode" / "permissions.json"):
+    paths = [Path.home() / ".ekocode" / "permissions.json"]
+    if os.environ.get("EKO_TRUST_PROJECT") == "1":
+        paths.append(Path.cwd() / ".ekocode" / "permissions.json")
+    for p in paths:
         if p.exists():
             try:
                 data = json.loads(p.read_text(encoding="utf-8", errors="replace"))
@@ -2790,6 +2792,8 @@ def _load_hooks() -> dict:
 
 def _run_hooks(event: str, context: dict, state: dict) -> tuple:
     """Run configured hooks for event. Returns (blocked_msg_or_empty, output_text)."""
+    if os.environ.get("EKO_TRUST_PROJECT") != "1":
+        return "", ""
     hooks = _load_hooks().get(event) or []
     if not hooks:
         return "", ""
@@ -2899,7 +2903,7 @@ def _multi_edit(args: dict, state: dict) -> str:
         else:
             new_content = new_content.replace(old_t, new_t, 1)
 
-    auto = state.get("auto_approve", True)
+    auto = state.get("auto_approve", False)
     if perm == "ask":
         auto = False
     elif perm == "allow":
@@ -2945,7 +2949,7 @@ def _notebook_edit(args: dict, state: dict) -> str:
     src = args.get("source") or ""
     src_lines = src.splitlines(keepends=True) if src else []
 
-    auto = state.get("auto_approve", True)
+    auto = state.get("auto_approve", False)
     if perm == "ask":
         auto = False
     elif perm == "allow":
@@ -3114,7 +3118,7 @@ def execute_tool_calls_batch(tool_calls: list, state: dict) -> list:
 
 def execute_tool(name: str, args: dict, state: dict) -> str:
     if state.get("plan_mode") and name not in READ_ONLY_TOOLS:
-        return f"Blocked: EkoCloud is currently in Plan Mode (read-only). Explain your proposed {name} action in the plan instead."
+        return f"Blocked: Ekocode is currently in Plan Mode (read-only). Explain your proposed {name} action in the plan instead."
 
     if state.get("strict_mode") and isinstance(args, dict) and args.get("path"):
         if is_outside_workspace(_resolve_path(args["path"])):
@@ -3209,14 +3213,14 @@ def execute_tool(name: str, args: dict, state: dict) -> str:
             perm = _check_permission_rule("write_file", args["path"], state)
             if perm == "deny":
                 return f"BLOCKED by permission rule: cannot write '{args['path']}'."
-            # Auto-backup if EkoCloud is modifying itself!
+            # Auto-backup if Ekocode is modifying itself!
             if p == SELF_SCRIPT_PATH:
                 bak = create_self_backup()
                 print(f"{C.CYAN}  🧬 Self-modification detected — backed up to {bak.name}{C.RESET}")
             new_content = args["content"]
             old_content = p.read_text(encoding="utf-8", errors="replace") if p.exists() else ""
             action = "Overwrite" if p.exists() else "Create"
-            auto = state.get("auto_approve", True)
+            auto = state.get("auto_approve", False)
             if perm == "ask":
                 auto = False
             elif perm == "allow":
@@ -3261,7 +3265,7 @@ def execute_tool(name: str, args: dict, state: dict) -> str:
             else:
                 new_content = old_content.replace(old_text, new_text, 1)
             badge = f" {C.GREEN}[auto]{C.RESET}" if state["auto_approve"] else ""
-            auto = state.get("auto_approve", True)
+            auto = state.get("auto_approve", False)
             if perm == "ask":
                 auto = False
             elif perm == "allow":
@@ -3339,12 +3343,12 @@ def execute_tool(name: str, args: dict, state: dict) -> str:
                     "error",
                     f"{C.RED}🛡 Safety Shield BLOCKED:{C.RESET} {C.BOLD}{cmd}{C.RESET} ({block_reason})",
                 )
-                return f"BLOCKED by EkoCloud Safety Shield ({block_reason}). Use a safe alternative."
+                return f"BLOCKED by Ekocode Safety Shield ({block_reason}). Use a safe alternative."
             perm = _check_permission_rule("run_command", cmd, state)
             if perm == "deny":
                 return f"BLOCKED by permission rule: cannot run '{cmd}'."
 
-            auto = state.get("auto_approve", True)
+            auto = state.get("auto_approve", False)
             if perm == "ask":
                 auto = False
             elif perm == "allow":
@@ -3393,7 +3397,7 @@ def execute_tool(name: str, args: dict, state: dict) -> str:
             url = args["url"].strip()
             if not url.startswith(("http://", "https://")):
                 return "Error: URL must start with http:// or https://"
-            req = urllib.request.Request(url, headers={"User-Agent": f"EkoCloud/{APP_VERSION}"})
+            req = urllib.request.Request(url, headers={"User-Agent": f"Ekocode/{APP_VERSION}"})
             with urllib.request.urlopen(req, timeout=20) as resp:
                 raw = resp.read(250_000).decode("utf-8", errors="replace")
             cleaned = _strip_html(raw)
@@ -3498,7 +3502,7 @@ def print_context_meter(messages: list, state: dict):
 
 def print_safety_info():
     print(f"""
-{C.GREEN}{C.BOLD}  🛡 EkoCloud Safety Shield (Always Active){C.RESET}
+{C.GREEN}{C.BOLD}  🛡 Ekocode Safety Shield (Always Active){C.RESET}
   {C.GRAY}Safe Auto-Approve automatically runs normal edits and dev commands without
   nagging you, while the Safety Shield hard-blocks destructive actions:{C.RESET}
   • Recursive/forced deletes ({C.RED}rm -rf, del /f /s, rmdir /s, Remove-Item -Recurse{C.RESET})
@@ -3511,15 +3515,15 @@ def print_safety_info():
 
 
 def print_features():
-    """Displays the full categorized EkoCloud Feature & Command Showcase (/feat)."""
+    """Displays the full categorized Ekocode Feature & Command Showcase (/feat)."""
     print(f"""
-{C.BOLD}{C.WHITE}  EkoCloud {C.AMBER}by {APP_AUTHOR}{C.GRAY} v{APP_VERSION} — All Features & Commands{C.RESET}
+{C.BOLD}{C.WHITE}  Ekocode {C.GRAY} v{APP_VERSION} — All Features & Commands{C.RESET}
 {C.DARK_GRAY}  ──────────────────────────────────────────────────────────────────────────{C.RESET}
 
-  {C.AMBER}{C.BOLD}🧬 Self-Evolution (Modify & Upgrade EkoCloud Itself){C.RESET}
-    {C.CYAN}/upgrade <idea>{C.RESET}  Auto-backup + EkoCloud edits its own code & syntax-checks it
-    {C.CYAN}/reload{C.RESET}          Hot-restart EkoCloud in-place to load your new upgrade live
-    {C.CYAN}/rollback{C.RESET}        Restore the previous backup of EkoCloud & reload immediately
+  {C.AMBER}{C.BOLD}🧬 Self-Evolution (Modify & Upgrade Ekocode Itself){C.RESET}
+    {C.CYAN}/upgrade <idea>{C.RESET}  Auto-backup + Ekocode edits its own code & syntax-checks it
+    {C.CYAN}/reload{C.RESET}          Hot-restart Ekocode in-place to load your new upgrade live
+    {C.CYAN}/rollback{C.RESET}        Restore the previous backup of Ekocode & reload immediately
 
   {C.AMBER}{C.BOLD}🛡 Modes & Safety{C.RESET}
     {C.CYAN}/auto{C.RESET}            Toggle Safe Auto-Approve ON/OFF (ON by default)
@@ -3542,10 +3546,10 @@ def print_features():
     {C.CYAN}/search <regex>{C.RESET}  Instant local grep across files (uses 0 LLM tokens)
     {C.CYAN}/git{C.RESET}             Instant git branch, status & recent commits dashboard
     {C.CYAN}/diff [file]{C.RESET}     Colored git diff in your terminal
-    {C.CYAN}/pin <file>{C.RESET}      Pin a file so EkoCloud always keeps it in context
+    {C.CYAN}/pin <file>{C.RESET}      Pin a file so Ekocode always keeps it in context
     {C.CYAN}/unpin [file]{C.RESET}    Unpin one file (or all pinned files)
     {C.CYAN}/cd <dir>{C.RESET}        Switch working directory   •   {C.CYAN}/ls{C.RESET}  Quick list
-    {C.CYAN}/init{C.RESET}            Auto-generate an EKOCLOUD.md architecture guide for this repo
+    {C.CYAN}/init{C.RESET}            Auto-generate an EKOCODE.md architecture guide for this repo
     {C.CYAN}/sysinfo{C.RESET}        Machine dashboard — CPU, RAM bar, C/E disk free, Python, git branch
     {C.CYAN}/calc <expr>{C.RESET}     Safe arithmetic, zero-token (e.g. /calc 12*8+5%3)
     {C.CYAN}/hash <text>{C.RESET}     SHA256 + MD5 of text   •   {C.CYAN}/hashfile <path>{C.RESET}  Same for a file
@@ -3560,14 +3564,14 @@ def print_features():
     {C.CYAN}/usage{C.RESET}           Billed quota table: per-request tokens, TTFT, latency, tok/s
     {C.CYAN}/tasks{C.RESET}           Show active checklist & background tasks
     {C.CYAN}/compact{C.RESET}         AI-summarize long chat history to save tokens
-    {C.CYAN}/copy{C.RESET}            Copy EkoCloud's last reply straight to your clipboard
+    {C.CYAN}/copy{C.RESET}            Copy Ekocode's last reply straight to your clipboard
     {C.CYAN}/resume{C.RESET}          Resume your most recent auto-saved chat
     {C.CYAN}/chats{C.RESET}           List all saved chats (then /open one)
     {C.CYAN}/open <n|id|title>{C.RESET}  Reopen a saved chat and continue it
     {C.CYAN}/new{C.RESET}             Start a fresh chat (current one auto-saves)
     {C.CYAN}/delete <n|id|title>{C.RESET}  Delete a saved chat permanently
     {C.CYAN}/memory{C.RESET}          List long-term memory facts saved across sessions
-    {C.CYAN}/remember <fact>{C.RESET}  Save a fact EkoCloud remembers in every future session
+    {C.CYAN}/remember <fact>{C.RESET}  Save a fact Ekocode remembers in every future session
     {C.CYAN}/forget <n|text>{C.RESET}  Remove a saved memory fact
     {C.CYAN}/save [file]{C.RESET}     Export chat transcript to Markdown
     {C.CYAN}/mascot{C.RESET}          Showcase all 6 True-Color Pixel Axolotl moods (/axolotl)
@@ -3691,7 +3695,7 @@ def pick_model(client: APIClient, current: str = "") -> str:
 
 
 def run_provider_test(client: APIClient, model: str):
-    print(f"\n{C.AMBER}Running EkoCloud diagnostics on {client.base_url} ...{C.RESET}")
+    print(f"\n{C.AMBER}Running Ekocode diagnostics on {client.base_url} ...{C.RESET}")
     t0 = time.perf_counter()
     try:
         models = client.list_models()
@@ -3724,18 +3728,31 @@ def run_provider_test(client: APIClient, model: str):
 
 def setup_session() -> tuple:
     cfg = load_config()
-    base_url = os.environ.get("EKO_BASE_URL") or cfg.get("base_url") or DEFAULT_BASE_URL
-    api_key = clean_api_key(os.environ.get("EKO_API_KEY") or cfg.get("api_key") or "")
-    model = os.environ.get("EKO_MODEL") or cfg.get("model") or ""
+    saved_url = str(cfg.get("base_url") or "").strip().rstrip("/")
+    base_url = str(os.environ.get("EKO_BASE_URL") or saved_url or DEFAULT_BASE_URL).strip().rstrip("/")
+    while not base_url:
+        base_url = input("OpenAI-compatible API base URL (e.g. https://api.openai.com/v1): ").strip().rstrip("/")
+    parsed = urllib.parse.urlsplit(base_url)
+    if parsed.scheme not in ("http", "https") or not parsed.hostname or parsed.username or parsed.password or parsed.query or parsed.fragment:
+        raise ValueError("Use an HTTP(S) API base URL without credentials, queries, or fragments.")
+    if parsed.scheme == "http" and parsed.hostname not in ("localhost", "127.0.0.1", "::1"):
+        raise ValueError("Remote API endpoints must use HTTPS.")
+    same_provider = base_url == saved_url
+    api_key = clean_api_key(os.environ.get("EKO_API_KEY") or (cfg.get("api_key") if same_provider else "") or "")
+    model = os.environ.get("EKO_MODEL") or (cfg.get("model") if same_provider else "") or ""
+    # Do not save a previous provider's credential alongside a different URL.
+    if not same_provider:
+        cfg.pop("api_key", None)
+        cfg.pop("model", None)
 
     if not api_key:
-        print(f"\n{C.AMBER}{C.BOLD}EkoCloud by {APP_AUTHOR} — First-Time Setup{C.RESET}")
+        print(f"\n{C.AMBER}{C.BOLD}Ekocode — First-Time Setup{C.RESET}")
         print(f"{C.GRAY}Base URL: {base_url}{C.RESET}")
         print(f"{C.GRAY}Tip: On Windows PowerShell, right-click to paste your sk-... key (input is hidden).{C.RESET}")
         while not api_key:
             api_key = clean_api_key(getpass.getpass(f"{C.CYAN}API Key: {C.RESET}"))
-        save_ans = input(f"{C.GRAY}Save key locally in {CONFIG_PATH}? [Y/n]: {C.RESET}").strip().lower()
-        if save_ans in ("", "y", "yes"):
+        save_ans = input(f"{C.GRAY}Save key locally in {CONFIG_PATH}? [y/N]: {C.RESET}").strip().lower()
+        if save_ans in ("y", "yes"):
             cfg["api_key"] = api_key
             cfg["base_url"] = base_url
             save_config(cfg)
@@ -3753,7 +3770,7 @@ def setup_session() -> tuple:
 
 def main():
     _enable_ansi_windows()
-    ap = argparse.ArgumentParser(add_help=False)
+    ap = argparse.ArgumentParser(description="Ekocode — experimental terminal AI coding agent")
     ap.add_argument("-p", "--prompt", dest="headless_prompt", default=None)
     cli_args, _ = ap.parse_known_args()
     headless_prompt = cli_args.headless_prompt
@@ -3767,11 +3784,13 @@ def main():
     except (KeyboardInterrupt, EOFError):
         print("\nBye!")
         return
+    except ValueError as exc:
+        ap.error(str(exc))
 
     state = {
-        "auto_approve": True,
+        "auto_approve": False,
         "plan_mode": False,
-        "strict_mode": False,
+        "strict_mode": True,
         "tools_enabled": True,
         "prompt_tokens": 0,
         "completion_tokens": 0,
@@ -3870,7 +3889,7 @@ def main():
             user_input = read_user_prompt(model, state, messages)
         except (KeyboardInterrupt, EOFError):
             save_session_snapshot(messages, model, state)
-            print(f"\n{C.GRAY}Session saved. See you next time! — EkoCloud by {APP_AUTHOR}{C.RESET}")
+            print(f"\n{C.GRAY}Session saved. See you next time! — Ekocode{C.RESET}")
             break
 
         if not user_input:
@@ -3898,7 +3917,7 @@ def main():
 
             if cmd in ("/exit", "/quit", "/q"):
                 save_session_snapshot(messages, model, state)
-                print(f"{C.GRAY}Session saved. See you next time! — EkoCloud by {APP_AUTHOR}{C.RESET}")
+                print(f"{C.GRAY}Session saved. See you next time! — Ekocode{C.RESET}")
                 break
             elif cmd in ("/feat", "/features", "/help"):
                 print_features()
@@ -3949,7 +3968,7 @@ def main():
                     print(f"{C.GREEN}✓ Restored {restored} → {SELF_SCRIPT_PATH.name}{C.RESET}")
                     hot_reload_self()
             elif cmd in ("/upgrade", "/self-upgrade"):
-                idea = arg or input(f"{C.CYAN}What feature/change should EkoCloud add to itself? {C.RESET}").strip()
+                idea = arg or input(f"{C.CYAN}What feature/change should Ekocode add to itself? {C.RESET}").strip()
                 if not idea:
                     print(f"{C.GRAY}Upgrade cancelled.{C.RESET}\n")
                 else:
@@ -4348,12 +4367,12 @@ def main():
             elif cmd == "/init":
                 fallthrough_prompt = (
                     "Inspect this project directory (list files and key config/README files) "
-                    "and write a concise EKOCLOUD.md file summarizing the architecture, tech stack, "
+                    "and write a concise EKOCODE.md file summarizing the architecture, tech stack, "
                     "key commands, and coding conventions."
                 )
             elif cmd == "/save":
-                out_name = arg or f"ekocloud_chat_{int(time.time())}.md"
-                lines = [f"# EkoCloud by {APP_AUTHOR} — Transcript ({model})\n"]
+                out_name = arg or f"ekocode_chat_{int(time.time())}.md"
+                lines = [f"# Ekocode — Transcript ({model})\n"]
                 for m in messages[1:]:
                     role = m.get("role", "unknown").upper()
                     content = m.get("content") or ""
@@ -4495,7 +4514,7 @@ def main():
                 if not printed_header:
                     spinner.stop()
                     print(
-                        f"\n{C.CYAN}✻{C.RESET} {C.BOLD}{C.WHITE}EkoCloud{C.RESET} {C.DARK_GRAY}›{C.RESET} ",
+                        f"\n{C.CYAN}✻{C.RESET} {C.BOLD}{C.WHITE}Ekocode{C.RESET} {C.DARK_GRAY}›{C.RESET} ",
                         end="", flush=True,
                     )
                     printed_header = True
