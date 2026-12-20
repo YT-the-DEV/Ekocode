@@ -21,8 +21,16 @@ workspace/
 _test_*.py
 *.bak-*
 *.bak
-.github/
 
 # OS junk
 .DS_Store
 Thumbs.db
+
+# Local agent state and API credentials
+.env
+.env.*
+!.env.example
+.ekocode/
+.ekocode_sessions/
+.ekocode_memory.json
+.ekocode_notes.json
