@@ -28,10 +28,11 @@ No pip install needed.
 ```bash
 git clone https://github.com/YT-the-DEV/Ekocode.git
 cd Ekocode
-python ekocode.py
+python ekocode_1.py
 ```
 
-Or on Windows, double-click `start_launcher.bat`.
+On Windows, double-click `start_launcher.bat` (or run `py -3 ekocode_1.py`).
+The current entry point is `ekocode_1.py`; the earlier `ekocode.py` is no longer shipped.
 
 ## Configuration
 
