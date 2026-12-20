@@ -1,66 +1,60 @@
-# EkoCloud 🦎
+# Ekocode
 
-**A self-evolving terminal AI coding agent by [Yatharth](https://github.com/YT-the-DEV).**
+An experimental, dependency-free Python terminal coding agent for developers using their own OpenAI-compatible API.
 
-EkoCloud runs right inside your terminal with a pixel-art axolotl mascot, 12 built-in
-tools, a safety shield, and a self-upgrade engine. Zero dependencies — just Python 3.8+
-and the standard library.
+Ekocode runs locally and supports repository inspection, file editing, shell commands, tool calling, context tracking, and an animated axolotl mascot. It is an independent project, not affiliated with Anthropic or OpenAI.
 
-![EkoCloud in action](docs/screenshot.png)
+## Quick start
 
-## Features
-
-- 🎨 **Pixel-art axolotl mascot** with true-color terminal rendering
-- 🔧 **12 tools** — list, glob, read, write, edit, delete, search files, run shell
-  commands, git status/diff, fetch web docs, and multi-step todo tracking
-- 🛡️ **Safety Shield** — always-on blocking of destructive commands, plus a
-  Safe Auto-Approve mode for trusted edits
-- 🔄 **Self-Upgrade Engine** — `/upgrade`, `/reload`, `/rollback` with automatic backups
-- 📊 **Live context tracking** — token usage, `@file` mentions, `/pin`, `/feat`, `!shell` mode
-- 🧠 **Project instructions** — drop an `EKOCLOUD.md`, `AGENTS.md`, or `README.md` in a repo
-  and EkoCloud picks it up automatically
-- 🖼️ **Image input** — paste screenshots straight into the chat
-
-## Install
-
-No pip install needed.
+Requires Python 3.8+ and an API key for a provider you trust.
 
 ```bash
 git clone https://github.com/YT-the-DEV/Ekocode.git
 cd Ekocode
+python ekocode_1.py --help
 python ekocode_1.py
 ```
 
-On Windows, double-click `start_launcher.bat` (or run `py -3 ekocode_1.py`).
-The current entry point is `ekocode_1.py`; the earlier `ekocode.py` is no longer shipped.
+On Windows, double-click `start_launcher.bat` or run `py -3 ekocode_1.py`.
 
-## Configuration
+On first launch, enter your provider's API base URL and key. There is no implicit hosted provider. You may choose a model from the provider's model list.
 
-EkoCloud talks to any OpenAI-compatible API. On first run it asks for your base URL
-and API key and saves them to `~/.ekocode_config.json` (outside the repo — never commit it).
-
-You can also configure it with environment variables:
+Configure the client with environment variables if preferred:
 
 | Variable | Description |
 | --- | --- |
-| `EKO_BASE_URL` | API base URL (default `https://ekoaham.com/v1`) |
-| `EKO_MODEL` | Model ID to use |
-| `EKO_API_KEY` | API key (or enter it interactively) |
+| `EKO_BASE_URL` | OpenAI-compatible API base URL (include the API version path if required). Remote endpoints require HTTPS. |
+| `EKO_MODEL` | Model identifier from your provider |
+| `EKO_API_KEY` | API key; never put it in a tracked file |
 
-## Slash commands
+The app only saves a newly entered API key when you explicitly choose to save it to `~/.ekocode_config.json`. Keep this file private. Existing keys are not reused automatically when switching providers.
 
-| Command | What it does |
-| --- | --- |
-| `/model [name]` | Fetch and switch models from your provider |
-| `/upgrade` | Self-upgrade the agent |
-| `/reload` | Hot-restart with the latest code |
-| `/rollback` | Restore the previous version |
-| `/pin` | Pin a file to the context |
-| `/feat` | Toggle a feature |
-| `/test` | Run a provider connectivity test |
+## Features
 
-Type `!<command>` to drop into shell mode, or `@filename` to mention a file.
+- Repository exploration, file edits, shell commands, task tracking and Git inspection.
+- Context tracking, project instructions (`EKOCODE.md`, `AGENTS.md`, `README.md`), and optional memory.
+- Optional MCP tools, configured in `mcp_config.json`; shipped examples are disabled by default.
+- Experimental self-upgrade with backups via `/upgrade`, `/reload`, and `/rollback`.
+- `/feat` lists commands, `/model` selects a model, and `/test` checks provider connectivity.
+
+## Safety and privacy
+
+This is an early beta, not a hardened security sandbox. Review proposed changes, use a disposable test project for unfamiliar workflows, and avoid running it with administrator privileges. By default, Ekocode asks before edits or commands and starts with strict path checks. `/auto` and `/strict` change those settings; enabling automatic execution increases risk.
+
+The shell and enabled MCP servers can perform actions with your OS permissions. They can access data outside the working directory, so strict path checks are not a complete isolation boundary. Untrusted repository instructions can also influence the agent. Only enable MCP servers you trust; project permission files and hooks require explicit opt-in via `EKO_TRUST_PROJECT=1`. Hooks execute commands, so inspect them first.
+
+Prompts, selected file content and tool results may be sent to your chosen API provider. Providers may charge per token: monitor usage and set a budget. Local session history can also contain sensitive project information. Do not submit secrets or confidential files unintentionally.
+
+## Contributing
+
+Bug reports and small, focused contributions are welcome. Open an issue describing the reproducible problem or proposed change before larger work. Include your OS, Python version, reproduction steps, and expected behavior. Never include API keys or private project data in an issue.
+
+To run the public-default regression tests:
+
+```bash
+python -m unittest discover -s tests
+```
 
 ## License
 
-[MIT](LICENSE) © Yatharth
+[MIT](LICENSE).
